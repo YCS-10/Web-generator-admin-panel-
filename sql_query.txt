@@ -1,0 +1,14 @@
+WITH CTE AS (
+    SELECT 
+        id, 
+        name,
+        ROW_NUMBER() OVER (PARTITION BY name ORDER BY created_at) AS rn
+    FROM products
+    WHERE image_url IS NOT NULL AND image_url != ''  -- Exclude rows with empty or NULL image_url
+)
+DELETE p
+FROM products p
+JOIN CTE c ON p.id = c.id
+WHERE c.rn > 1  -- Delete duplicate rows (keep the first occurrence based on created_at)
+   OR p.mrp = 0  -- Delete rows where MRP is zero
+   OR p.image_url IS NULL OR p.image_url = '';  -- Delete rows where image_url is empty or NULL

@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+mysql-connector-python
+python-dotenv
+bcrypt
+python-multipart
+passlib[bcrypt]
+PyJWT
+playwright
+beautifulsoup4
+lxml
+tenacity
+pandas
+openpyxl
+playwright
